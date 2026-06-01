@@ -1,0 +1,13 @@
+# Build output
+/bridge
+/cmd/bridge/bridge
+
+# Python
+.venv/
+scripts/__pycache__/
+*.pyc
+
+.claude/
+
+# Misc
+*.zip
