@@ -102,14 +102,26 @@ func runOnce(ctx context.Context, store *state.Store, dec *Decoder, adapter *blu
 	}
 	defer device.Disconnect()
 	log.Printf("ifit: connected")
+	time.Sleep(500 * time.Millisecond)
 
-	svcUUID, _ := bluetooth.ParseUUID(svcUUIDStr)
-	svcs, err := device.DiscoverServices([]bluetooth.UUID{svcUUID})
+	allSvcs, err := device.DiscoverServices(nil)
 	if err != nil {
 		return fmt.Errorf("discover services: %w", err)
 	}
+	log.Printf("ifit: found %d services:", len(allSvcs))
+	for _, s := range allSvcs {
+		log.Printf("ifit:   svc %s", s.UUID().String())
+	}
+
+	svcUUID, _ := bluetooth.ParseUUID(svcUUIDStr)
+	var svcs []bluetooth.DeviceService
+	for _, s := range allSvcs {
+		if s.UUID() == svcUUID {
+			svcs = append(svcs, s)
+		}
+	}
 	if len(svcs) == 0 {
-		return fmt.Errorf("service %s not found", svcUUIDStr)
+		return fmt.Errorf("service %s not found among %d services", svcUUIDStr, len(allSvcs))
 	}
 
 	writeUUID, _ := bluetooth.ParseUUID(writeUUIDStr)

@@ -19,7 +19,7 @@ import (
 func main() {
 	log.SetFlags(log.Ltime | log.Lmicroseconds)
 
-	peripheralHCI := flag.String("peripheral-adapter", "hci0",
+	peripheralHCI := flag.String("peripheral-adapter", "hci2",
 		"HCI adapter for the FTMS peripheral (phone-facing)")
 	centralHCI := flag.String("central-adapter", "hci1",
 		"HCI adapter for the iFit central (treadmill-facing; must be bonded to treadmill)")
